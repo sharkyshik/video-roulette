@@ -8,7 +8,7 @@ const app = express();
 app.use(cors());
 
 // Serve static files from public directory
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -29,7 +29,7 @@ const userData = new Map();
 
 // Calculate matching score between two users
 function getMatchScore(interests1, interests2) {
-  if (!interests1 || !interests2) return 0;
+  if (!interests1 || !interests2) return { score: 0, common: [] };
   const set1 = new Set(interests1.map(i => i.toLowerCase().trim()));
   const set2 = new Set(interests2.map(i => i.toLowerCase().trim()));
   let score = 0;
