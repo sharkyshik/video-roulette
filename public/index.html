@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Roulette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🎲</span>
+        <span class="logo-text">Video Roulette</span>
+      </div>
+      <div class="status" id="status">Disconnected</div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Video section -->
+      <div class="video-section">
+        <div class="video-container">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <div class="video-label">Partner</div>
+          <div class="video-placeholder" id="remotePlaceholder">
+            <span>Waiting for partner...</span>
+          </div>
+        </div>
+        <div class="video-container local">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <div class="video-label">You</div>
+        </div>
+      </div>
+
+      <!-- Chat section -->
+      <div class="chat-section">
+        <div class="chat-header">
+          <span>Text Chat</span>
+          <span class="common-interests" id="commonInterests"></span>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type a message..."
+            disabled
+          >
+          <button id="sendBtn" disabled>Send</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <footer class="controls">
+      <div class="interests-container">
+        <label for="interests">Interests (comma-separated):</label>
+        <input
+          type="text"
+          id="interests"
+          placeholder="gaming, music, coding..."
+        >
+      </div>
+      <div class="button-container">
+        <button id="startBtn" class="btn btn-start">Start</button>
+        <button id="nextBtn" class="btn btn-next" disabled>Next</button>
+        <button id="stopBtn" class="btn btn-stop" disabled>Stop</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
